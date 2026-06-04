@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+    <script src="https://aframe.io/releases/0.9.2/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.7.1/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+    <a-scene embedded arjs>
+
+        <a-marker preset="hiro">
+
+            <!-- 中央大球 -->
+            <a-sphere
+                src="a.jpg"
+                radius="1"
+                position="0 1 0"
+                animation="
+                    property: rotation.y;
+                    to: 360;
+                    loop: true;
+                    dur: 10000">
+            </a-sphere>
+
+            <!-- 公轉系統 -->
+            <a-entity
+                position="0 1 0"
+                animation="
+                    property: rotation;
+                    to: 0 360 0;
+                    loop: true;
+                    dur: 5000;
+                    easing: linear">
+
+                <!-- 小球 -->
+                <a-sphere
+                    src="b.jpg"
+                    radius="0.4"
+                    position="2 0 0"
+                    animation="
+                        property: rotation.y;
+                        to: 360;
+                        loop: true;
+                        dur: 1000">
+                </a-sphere>
+
+            </a-entity>
+
+        </a-marker>
+
+        <a-entity camera></a-entity>
+
+    </a-scene>
+
+</body>
+</html>
